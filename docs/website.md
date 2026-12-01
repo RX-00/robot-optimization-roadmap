@@ -1,13 +1,13 @@
 # Interactive Website
 
-The website in `website/` is a deliberately small, static interactive version of the radial roadmap. It is built with React, TypeScript, and Vite and is intended for GitHub Pages at `https://rx-00.github.io/robotics-control-roadmap/`.
+The website in `website/` is a deliberately small, static interactive version of the radial roadmap. It is built with React, TypeScript, and Vite and is hosted by TCOpt at `https://www.tcoptrob.org/roadmap/`.
 
 ## Architecture
 
-`robotics-control-roadmap.drawio` remains the canonical source for all roadmap topology, geometry, node labels, visual styling, and relationships. The browser never parses Draw.io.
+`robot-optimization-roadmap.drawio` remains the canonical source for all roadmap topology, geometry, node labels, visual styling, and relationships. The browser never parses Draw.io.
 
 ```text
-robotics-control-roadmap.drawio + topics-and-references.md
+robot-optimization-roadmap.drawio + topics-and-references.md
                          |
                          v
               scripts/sync_from_drawio.py
@@ -25,7 +25,7 @@ Topic resource links are extracted from the stable topic-ID blocks in `topics-an
 
 ## Local development
 
-Use a current Node.js LTS release (the deployment workflow uses Node 24) and Python 3.
+Use a current Node.js LTS release (the verification workflow uses Node 24) and Python 3.
 
 ```bash
 python scripts/sync_from_drawio.py
@@ -34,7 +34,7 @@ npm install
 npm run dev
 ```
 
-Vite prints the local URL. The development server still uses the GitHub Pages project base path, so open the URL Vite reports rather than assuming `/`.
+Vite prints the local URL. Open the local URL Vite reports.
 
 Useful checks are:
 
@@ -49,7 +49,7 @@ cd website && npm run build
 
 ## Safely modifying the roadmap
 
-1. Edit `robotics-control-roadmap.drawio` in diagrams.net and preserve semantic IDs such as `F1`, `R6`, and `hub-R`.
+1. Edit `robot-optimization-roadmap.drawio` in diagrams.net and preserve semantic IDs such as `F1`, `R6`, and `hub-R`.
 2. Keep within-track edges on the visible **Radial atlas** layer. Put entry and cross-track prerequisite edges on the hidden **Detailed cross-domain prerequisites** layer.
 3. Update resources below the matching `<!-- roadmap-topic:ID -->` marker in `topics-and-references.md` when appropriate.
 4. Run `python scripts/sync_from_drawio.py`. This refreshes `website/src/generated/roadmap.json` as well as the SVG, Mermaid graph, and synchronized Markdown blocks.
@@ -57,8 +57,6 @@ cd website && npm run build
 
 Do not hand-edit `website/src/generated/roadmap.json`; the synchronization check will replace or reject stale generated data. React components should consume the generated data rather than adding a separate list of topics, coordinates, or edges.
 
-## Deployment
+## Publishing an update
 
-`.github/workflows/deploy-pages.yml` runs on every push to `main` and can also be started manually. It verifies synchronized artifacts, runs Python tests, installs the locked frontend dependencies, type-checks, builds Vite, and deploys `website/dist` with the official GitHub Pages actions. The Vite base is `/robotics-control-roadmap/`, which keeps production asset URLs correct for the project-site URL.
-
-The repository's GitHub Pages settings must use **GitHub Actions** as the deployment source once. No custom domain or committed build output is required.
+The verification workflow checks synchronization, Python tests, TypeScript and the production build. TCOpt hosts the viewer and pins its source revision. Follow the update instructions in the [TCOpt website repository](https://github.com/tcoptrob/tcoptrob.github.io#updating-the-learning-roadmap) to publish a reviewed change.

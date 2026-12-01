@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent, type WheelEvent } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent } from 'react'
 import rawRoadmap from './generated/roadmap.json'
 import type { Edge, Geometry, Group, Node, RoadmapData, Style, Topic } from './types'
 
@@ -9,7 +9,7 @@ type Transform = { x: number; y: number; scale: number }
 
 const MIN_SCALE = 0.12
 const MAX_SCALE = 1.25
-const REPOSITORY_URL = 'https://github.com/RX-00/robotics-control-roadmap'
+const REPOSITORY_URL = 'https://github.com/RX-00/robot-optimization-roadmap'
 const ROADMAP_DESCRIPTION = 'The IEEE Robotics and Automation Society Technical Committee on Model-Based Optimization for Robotics advances model-based optimization methods for generating, controlling, and practically deploying dynamic robot behaviors. This roadmap maps the foundations and connected methods that support that work.'
 const CORE_TRACK_DESCRIPTIONS: Record<string, string> = {
   F: 'The mathematical and computational tools used to formulate robot models, analyze algorithms, and solve the numerical problems that appear throughout robotics.',
@@ -175,7 +175,7 @@ function StartNode({ node, selected, dimmed, onSelect }: { node: Node; selected:
     <g
       className={`map-start map-interactive ${selected ? 'is-selected' : ''} ${dimmed ? 'is-dimmed' : ''}`}
       role="button"
-      aria-label="Open Robot Control Roadmap overview"
+      aria-label="Open Robot Optimization Roadmap overview"
       aria-pressed={selected}
       tabIndex={0}
       onPointerDown={(event) => event.stopPropagation()}
@@ -188,7 +188,9 @@ function StartNode({ node, selected, dimmed, onSelect }: { node: Node; selected:
       }}
     >
       <circle cx={nodeCenter.x} cy={nodeCenter.y} r={radius} fill={node.style.fillColor ?? '#fff'} stroke={node.style.strokeColor ?? '#202124'} strokeWidth="5" />
-      <text x={nodeCenter.x} y={nodeCenter.y - 40} textAnchor="middle" fontSize="38" fontWeight="750">{title}</text>
+      <text textAnchor="middle" fontSize="38" fontWeight="750">
+        {softWrap(title, 19).map((line, index) => <tspan key={line} x={nodeCenter.x} y={nodeCenter.y - 40 + index * 48}>{line}</tspan>)}
+      </text>
       {subtitle && <text x={nodeCenter.x} y={nodeCenter.y + 78} textAnchor="middle" fontSize="18" fill="#5f6368">{subtitle}</text>}
       {legend.slice(0, 2).map((line, index) => <text key={line} x={nodeCenter.x} y={nodeCenter.y + 160 + index * 21} textAnchor="middle" fontSize="14" fill="#80868b">{line}</text>)}
     </g>
@@ -266,12 +268,12 @@ function CoreTrackPanel({ group, onClose }: { group: Group; onClose: () => void 
 
 function RoadmapPanel({ onClose }: { onClose: () => void }) {
   return (
-    <aside className="topic-panel roadmap-panel" aria-label="About the Robot Control Roadmap">
+    <aside className="topic-panel roadmap-panel" aria-label="About the Robot Optimization Roadmap">
       <div className="panel-handle" aria-hidden="true" />
       <div className="panel-heading">
         <div>
           <p className="topic-kicker"><span />About this roadmap</p>
-          <h2>Robot Control Roadmap</h2>
+          <h2>Robot Optimization Roadmap</h2>
         </div>
         <button className="close-button" onClick={onClose} aria-label="Close roadmap overview">×</button>
       </div>
@@ -351,7 +353,7 @@ export default function App() {
     const point = center(node.geometry)
     const next = {
       x: (bounds.width > 900 ? bounds.width * 0.42 : bounds.width / 2) - point.x * scale,
-      y: bounds.height / 2 - point.y * scale,
+      y: bounds.height * (bounds.width <= 760 ? 0.27 : 0.5) - point.y * scale,
       scale,
     }
     if (animate) animateTo(next)
@@ -399,7 +401,7 @@ export default function App() {
 
   useEffect(() => () => stopAnimation(), [stopAnimation])
 
-  const localPoint = (event: PointerEvent<SVGSVGElement> | WheelEvent<SVGSVGElement>): Point => {
+  const localPoint = (event: PointerEvent<SVGSVGElement>): Point => {
     const bounds = event.currentTarget.getBoundingClientRect()
     return { x: event.clientX - bounds.left, y: event.clientY - bounds.top }
   }
@@ -444,12 +446,23 @@ export default function App() {
     if (active.length === 1) gesture.current = { origin: transformRef.current, start: active[0] }
   }
 
-  const zoomAt = (point: Point, factor: number) => {
-    stopAnimation()
-    const current = transformRef.current
-    const scale = Math.min(MAX_SCALE, Math.max(MIN_SCALE, current.scale * factor))
-    updateTransform({ x: point.x - ((point.x - current.x) / current.scale) * scale, y: point.y - ((point.y - current.y) / current.scale) * scale, scale })
-  }
+  useEffect(() => {
+    const svg = svgRef.current
+    if (!svg) return
+    const onWheel = (event: WheelEvent) => {
+      event.preventDefault()
+      stopAnimation()
+      const bounds = svg.getBoundingClientRect()
+      const x = event.clientX - bounds.left
+      const y = event.clientY - bounds.top
+      const current = transformRef.current
+      const factor = Math.exp(-event.deltaY * 0.0015)
+      const scale = Math.min(MAX_SCALE, Math.max(MIN_SCALE, current.scale * factor))
+      updateTransform({ x: x - (x - current.x) * scale / current.scale, y: y - (y - current.y) * scale / current.scale, scale })
+    }
+    svg.addEventListener('wheel', onWheel, { passive: false })
+    return () => svg.removeEventListener('wheel', onWheel)
+  }, [stopAnimation, updateTransform])
 
   const selectedTopic = selectedId ? topicsById.get(selectedId) ?? null : null
   const selectedGroup = selectedId ? groupsByHubId.get(selectedId) ?? null : null
@@ -479,24 +492,21 @@ export default function App() {
   }
 
   return (
-    <main className="roadmap-app">
+    <section className="roadmap-app" aria-label="Interactive atlas">
       <header className="floating-header">
-        <h1>Robotics Control Roadmap</h1>
+        <h1>Robot Optimization Roadmap</h1>
+        <a href={`${REPOSITORY_URL}/issues/new/choose`} target="_blank" rel="noreferrer">Suggest a resource or topic</a>
         <a href={REPOSITORY_URL} target="_blank" rel="noreferrer">Repository <span aria-hidden="true">↗</span></a>
       </header>
       <svg
         ref={svgRef}
         className="roadmap-canvas"
         role="application"
-        aria-label="Interactive robotics control roadmap. Drag to pan, scroll or pinch to zoom, and select a topic for details."
+        aria-label="Interactive robot optimization roadmap. Drag to pan, scroll or pinch to zoom, and select a topic for details."
         onPointerDown={beginPointer}
         onPointerMove={movePointer}
         onPointerUp={endPointer}
         onPointerCancel={endPointer}
-        onWheel={(event) => {
-          event.preventDefault()
-          zoomAt(localPoint(event), Math.exp(-event.deltaY * 0.0015))
-        }}
       >
         <defs>
           {roadmap.groups.map((group) => <marker key={group.id} id={`arrow-${group.id}`} markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M 0 0 L 10 5 L 0 10 z" fill={group.stroke} /></marker>)}
@@ -529,6 +539,6 @@ export default function App() {
       {selectedTopic && <TopicPanel topic={selectedTopic} prerequisites={prerequisiteTopics} nextTopics={nextTopics} onNavigate={selectNode} onClose={closePanel} />}
       {selectedGroup && <CoreTrackPanel group={selectedGroup} onClose={closePanel} />}
       {selectedId === roadmap.start.id && <RoadmapPanel onClose={closePanel} />}
-    </main>
+    </section>
   )
 }

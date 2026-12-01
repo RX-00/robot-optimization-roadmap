@@ -1,5 +1,7 @@
 # Roadmap Structure Update Plan
 
+Historical plan. The track restructuring and the subsequent interactive viewer are complete.
+
 ## Goal
 
 Complete the first three roadmap TODOs while keeping the project a static,
@@ -144,7 +146,7 @@ the existing modeling and optimal-control prerequisites, remapped to `I1` and
 
 ## Diagram and Visual Design
 
-Edit `robotics-control-roadmap.drawio` as the only source of semantic and
+Edit `robot-optimization-roadmap.drawio` as the only source of semantic and
 layout changes.
 
 - Rename all nine existing hub labels to remove their numeric prefixes.
@@ -167,7 +169,7 @@ layout changes.
 Update `scripts/sync_from_drawio.py` for `roadmapOrder` and its validation.
 The synchronization flow should continue to generate:
 
-- `images/robotics-control-roadmap.svg`;
+- `images/robot-optimization-roadmap.svg`;
 - `roadmap-prerequisites.mmd`;
 - the Roadmap Contents block in `README.md`;
 - the Canonical Content block in `docs/repo-understanding.md`; and

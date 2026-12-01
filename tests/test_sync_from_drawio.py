@@ -94,6 +94,13 @@ class SyncFromDrawioTests(unittest.TestCase):
         )
         self.assertTrue(any(topic["resources"] for topic in data["topics"]))
 
+    def test_resource_with_attribution_keeps_author_and_chapter(self) -> None:
+        detail = 'by Astrom and Murray - Chapter 8'
+        entries = sync._resource_payloads(f'- [Feedback Systems](https://example.org/book) {detail}')
+        self.assertEqual(entries, [
+            {'title': 'Feedback Systems', 'url': 'https://example.org/book', 'detail': detail},
+        ])
+
     def test_generated_website_data_is_deterministic(self) -> None:
         roadmap = sync.load_roadmap()
         references = sync.sync_references(

@@ -11,8 +11,8 @@ import sys
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_SVG = ROOT / "images" / "robotics-control-roadmap.svg"
-DEFAULT_PNG = ROOT / "images" / "robotics-control-roadmap.png"
+DEFAULT_SVG = ROOT / "images" / "robot-optimization-roadmap.svg"
+DEFAULT_PNG = ROOT / "images" / "robot-optimization-roadmap.png"
 
 
 def parse_args() -> argparse.Namespace:

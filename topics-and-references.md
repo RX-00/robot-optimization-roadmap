@@ -1,7 +1,7 @@
 # Topics and References
 
 <!-- roadmap-reference-index:start -->
-This index mirrors the 59 topic nodes in the robot-control roadmap. Topic headings are synchronized from Draw.io; content beneath each heading is preserved.
+This index mirrors the 59 topic nodes in the robot optimization roadmap. Topic headings are synchronized from Draw.io; content beneath each heading is preserved.
 <!-- roadmap-reference-index:end -->
 
 <!-- roadmap-group:F -->

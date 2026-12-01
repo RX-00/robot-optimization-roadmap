@@ -1,12 +1,12 @@
-# Robotics Control Roadmap
+# Robot Optimization Roadmap
 
-A prerequisite-based learning atlas for robot control. This project connects the mathematical foundations, modeling tools, control methods, estimation techniques, planning algorithms, learning methods, and deployment practices needed to build real robotic systems.
+A prerequisite-based learning atlas for robot optimization. This project connects the mathematical foundations, modeling tools, control methods, estimation techniques, planning algorithms, learning methods, and deployment practices needed to build real robotic systems.
 
-The roadmap is a work in progress. Its structure is now established, but the accompanying learning resources still need to be curated.
+Each topic includes curated resources. [Suggest a resource or topic](https://github.com/RX-00/robot-optimization-roadmap/issues/new/choose) to help maintain the atlas.
 
 ## Interactive Website
 
-Explore the roadmap at [rx-00.github.io/robotics-control-roadmap](https://rx-00.github.io/robotics-control-roadmap/). The site preserves the radial atlas and adds pan/zoom, topic details, existing learning resources, direct prerequisite/next-topic links, and shareable topic hashes such as `#R6`.
+Explore the roadmap at [TCOpt’s Learning Roadmap](https://www.tcoptrob.org/roadmap/). The site preserves the radial atlas and adds pan/zoom, topic details, existing learning resources, direct prerequisite/next-topic links, and shareable topic hashes such as `#R6`.
 
 For local development, synchronization, testing, and deployment details, see [the website guide](docs/website.md).
 
@@ -23,9 +23,9 @@ It is a reference map with multiple valid tracks, not a single course syllabus. 
 
 ## Roadmap
 
-[![Radial robot-control prerequisite atlas](images/robotics-control-roadmap.svg)](images/robotics-control-roadmap.svg)
+[![Radial robot optimization prerequisite atlas](images/robot-optimization-roadmap.svg)](images/robot-optimization-roadmap.svg)
 
-[Open the full-size scalable roadmap](images/robotics-control-roadmap.svg)
+[Open the full-size scalable roadmap](images/robot-optimization-roadmap.svg)
 
 The atlas uses the following visual language:
 
@@ -34,7 +34,7 @@ The atlas uses the following visual language:
 - solid arrows show recommended prerequisite order within a track;
 - thick-bordered cards are major checkpoint topics.
 
-Cross-track connectors are omitted from the radial atlas because they obscure the topic layout. The exact edge-level graph is preserved in [`roadmap-prerequisites.mmd`](roadmap-prerequisites.mmd). The editable [`robotics-control-roadmap.drawio`](robotics-control-roadmap.drawio) also contains a hidden **Detailed cross-domain prerequisites** layer that can be enabled in diagrams.net.
+Cross-track connectors are omitted from the radial atlas because they obscure the topic layout. The exact edge-level graph is preserved in [`roadmap-prerequisites.mmd`](roadmap-prerequisites.mmd). The editable [`robot-optimization-roadmap.drawio`](robot-optimization-roadmap.drawio) also contains a hidden **Detailed cross-domain prerequisites** layer that can be enabled in diagrams.net.
 
 ## How to Use the Roadmap
 
@@ -42,7 +42,7 @@ Cross-track connectors are omitted from the radial atlas because they obscure th
 2. Follow solid arrows outward within a learning track.
 3. Use the cross-track prerequisite graph when moving between disciplines.
 4. Treat thick-bordered topics as checkpoints rather than final destinations.
-5. Consult [`topics-and-references.md`](topics-and-references.md) for topic-specific learning resources as they are added.
+5. Consult [`topics-and-references.md`](topics-and-references.md) for topic-specific learning resources.
 
 The order is intentionally based on conceptual prerequisites rather than the historical order in which the subjects were developed.
 
@@ -66,7 +66,7 @@ The current atlas contains 59 topic nodes organized into 11 content areas:
 
 ## Editing and Synchronizing
 
-[`robotics-control-roadmap.drawio`](robotics-control-roadmap.drawio) is the canonical roadmap source. Open it in diagrams.net to move, resize, relabel, or restyle topics and to edit prerequisite arrows. Use the visible **Radial atlas** layer for within-track arrows and the hidden **Detailed cross-domain prerequisites** layer for exact entry and cross-track edges.
+[`robot-optimization-roadmap.drawio`](robot-optimization-roadmap.drawio) is the canonical roadmap source. Open it in diagrams.net to move, resize, relabel, or restyle topics and to edit prerequisite arrows. Use the visible **Radial atlas** layer for within-track arrows and the hidden **Detailed cross-domain prerequisites** layer for exact entry and cross-track edges.
 
 After saving the Draw.io file, synchronize the SVG, Mermaid graph, roadmap counts, section lists, and topic headings:
 
@@ -99,14 +99,14 @@ npm run dev
 Render the synchronized SVG as a PNG with an installed SVG renderer. The script uses `rsvg-convert`, Inkscape, or ImageMagick, in that order:
 
 ```bash
-python scripts/svg_to_png.py images/robotics-control-roadmap.svg images/robotics-control-roadmap.png --width 3000
+python scripts/svg_to_png.py images/robot-optimization-roadmap.svg images/robot-optimization-roadmap.png --width 3000
 ```
 
 Omit the paths to use those same roadmap defaults. `--width` is optional and preserves the SVG aspect ratio.
 
 ## References
 
-The reference index is maintained in [`topics-and-references.md`](topics-and-references.md). References have not yet been curated.
+The reference index is maintained in [`topics-and-references.md`](topics-and-references.md).
 
 When adding resources, prefer stable and pedagogically strong material such as authoritative textbooks, university lectures, original papers for major methods, and well-maintained practical tutorials.
 
@@ -118,9 +118,3 @@ This project was inspired by:
 - [The Map of Control Theory](https://engineeringmedia.com/maps) by Engineering Media.
 
 The repository retains `images/Control_Map_ver5.png` as a visual design reference. It is not an export of this roadmap.
-
-## TODOs / Next Steps
-
-- Change "Robot Control Roadmap" name into "Robot Optimization Roadmap" everywhere in the whole repo and even the name lol.
-- Setup system where we can easily integrate Github issues. Like a note so that people can suggest more resources, nodes, etc.
-- Make it a minipage into the TCOpt main webpage (figure out how to do that by talking to Konstantinos).

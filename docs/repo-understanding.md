@@ -1,6 +1,6 @@
 # Repository Understanding
 
-This repository is a work-in-progress learning atlas for robot control. It combines an editable Draw.io roadmap, curated Markdown resources, a standard-library synchronizer, and a small static React website that makes the atlas interactive.
+This repository is a work-in-progress learning atlas for robot optimization. It combines an editable Draw.io roadmap, curated Markdown resources, a standard-library synchronizer, and a small static React website that makes the atlas interactive.
 
 ## Project Goal
 
@@ -51,16 +51,16 @@ Cross-track connectors are omitted from the public atlas because they create exc
 ## Artifact Inventory
 
 - `README.md`: public-facing project explanation and embedded roadmap.
-- `robotics-control-roadmap.drawio`: canonical editable source with visible and detailed prerequisite layers.
+- `robot-optimization-roadmap.drawio`: canonical editable source with visible and detailed prerequisite layers.
 - `roadmap-prerequisites.mmd`: generated exact edge-level Mermaid prerequisite graph.
-- `images/robotics-control-roadmap.svg`: generated scalable public rendering.
+- `images/robot-optimization-roadmap.svg`: generated scalable public rendering.
 - `topics-and-references.md`: partially synchronized reference index; topic bodies remain human-authored.
 - `scripts/sync_from_drawio.py`: standard-library parser, validator, and synchronizer.
 - `tests/test_sync_from_drawio.py`: synchronization and preservation regression tests.
 - `website/`: React, TypeScript, and Vite static site for interactive roadmap exploration.
 - `website/src/generated/roadmap.json`: generated browser data; it is derived from the Draw.io source and topic-reference Markdown and must not be hand-edited.
-- `docs/website.md`: website architecture, local development, safe-editing, and GitHub Pages deployment guide.
-- `.github/workflows/deploy-pages.yml`: test/build/deploy workflow for GitHub Pages.
+- `docs/website.md`: website architecture, local development, editing and TCOpt publishing guide.
+- `.github/workflows/verify.yml`: synchronization, test and frontend build checks.
 - `images/Control_Map_ver5.png`: external visual inspiration; it is not an export of this roadmap.
 - `LICENSE`: GPL-3.0 license text.
 
@@ -80,13 +80,13 @@ python scripts/sync_from_drawio.py --check
 
 The synchronizer validates stable node IDs, layer roles, edge endpoints, section roots, duplicate edges, graph acyclicity, canvas bounds, node overlap, and SVG XML. It also renders the deterministic website data, including the distinction between drawn atlas edges and the complete semantic prerequisite graph. It supports both compressed and uncompressed Draw.io pages, but never rewrites the Draw.io source. Contributors should additionally inspect the SVG and website after meaningful layout changes.
 
-The website is checked with `npm run typecheck` and built with `npm run build` from `website/`. GitHub Actions verifies synchronization, runs Python tests and frontend checks, then deploys the Vite build to GitHub Pages from `main`.
+The website is checked with `npm run typecheck` and built with `npm run build` from `website/`. GitHub Actions verifies synchronization, runs Python tests and frontend checks, and builds the viewer for integration into TCOpt.
 
 ## Contribution Guidance
 
 When changing roadmap content:
 
-1. Edit `robotics-control-roadmap.drawio` in diagrams.net.
+1. Edit `robot-optimization-roadmap.drawio` in diagrams.net.
 2. Keep existing semantic IDs stable. New topics should use a custom `roadmapId` such as `F7`; new section hubs should use `hub-X` and a unique, consecutive positive `roadmapOrder` value.
 3. Put within-track arrows on the visible **Radial atlas** layer and entry or cross-track arrows on the hidden detail layer.
 4. Run `python scripts/sync_from_drawio.py`.
